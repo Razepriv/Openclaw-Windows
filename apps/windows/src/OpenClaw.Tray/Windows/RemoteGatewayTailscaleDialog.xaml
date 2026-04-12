@@ -1,0 +1,59 @@
+<Window x:Class="OpenClaw.Tray.Windows.RemoteGatewayTailscaleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Tailscale Gateway"
+        Width="520" Height="480"
+        MinWidth="480" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Surface}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Add Tailscale Gateway" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,0,0,8">
+            Pick a peer from your tailnet that's hosting the gateway.
+        </TextBlock>
+
+        <ListView Grid.Row="2" x:Name="PeersList"
+                  Background="{StaticResource SurfaceAlt}"
+                  BorderBrush="{StaticResource Border}" BorderThickness="1"
+                  SelectionMode="Single">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Host" DisplayMemberBinding="{Binding HostName}" Width="180"/>
+                    <GridViewColumn Header="DNS" DisplayMemberBinding="{Binding DnsName}" Width="180"/>
+                    <GridViewColumn Header="IP" DisplayMemberBinding="{Binding PrimaryIp}" Width="110"/>
+                    <GridViewColumn Header="Online" DisplayMemberBinding="{Binding Online}" Width="60"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Profile name" VerticalAlignment="Center" Margin="0,4"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameTextBox" Margin="0,4" Padding="6,4"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Gateway port" VerticalAlignment="Center" Margin="0,4"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="PortTextBox" Text="18789" Margin="0,4" Padding="6,4"/>
+            <CheckBox Grid.Row="2" Grid.Column="1" x:Name="TlsCheckBox" Content="Use TLS (wss://)" Margin="0,8,0,0"/>
+        </Grid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancel" Click="CancelClicked"/>
+            <Button Content="Add" Click="AddClicked" Background="{StaticResource BrandAccent}" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

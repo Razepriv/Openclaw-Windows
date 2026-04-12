@@ -1,0 +1,52 @@
+<Window x:Class="OpenClaw.Tray.Windows.RemoteGatewaySshDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add SSH Tunnel Gateway"
+        Width="520" Height="520"
+        MinWidth="480" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Surface}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Add SSH Tunnel Gateway" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Profile name" FontWeight="SemiBold" Margin="0,6,0,2"/>
+                <TextBox x:Name="NameTextBox" Padding="6,4"/>
+
+                <TextBlock Text="SSH target (user@host)" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="SshHostTextBox" Padding="6,4"
+                         ToolTip="Example: ubuntu@gateway.example.com"/>
+
+                <TextBlock Text="SSH port" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="SshPortTextBox" Text="22" Padding="6,4"/>
+
+                <TextBlock Text="Identity file (optional)" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="IdentityFileTextBox" Padding="6,4"
+                         ToolTip="Absolute path to a private key file (-i argument)"/>
+
+                <TextBlock Text="Local loopback port (dialed by the tray)" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="LocalPortTextBox" Text="18789" Padding="6,4"/>
+
+                <TextBlock Text="Remote gateway host" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="RemoteHostTextBox" Text="127.0.0.1" Padding="6,4"/>
+
+                <TextBlock Text="Remote gateway port" FontWeight="SemiBold" Margin="0,10,0,2"/>
+                <TextBox x:Name="RemotePortTextBox" Text="18789" Padding="6,4"/>
+
+                <CheckBox x:Name="TlsCheckBox" Content="Use TLS (wss://)" Margin="0,12,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancel" Click="CancelClicked"/>
+            <Button Content="Add" Click="AddClicked" Background="{StaticResource BrandAccent}" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,77 @@
+<Window x:Class="OpenClaw.Tray.Windows.SessionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OpenClaw Sessions"
+        Width="880" Height="640"
+        MinWidth="720" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Surface}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Sessions"
+                   FontSize="18" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="2" TextWrapping="Wrap"
+                   Foreground="{StaticResource Muted}" Margin="0,0,0,12">
+            Browse active sessions across all agents. Select a session to see a transcript preview.
+            Usage totals (right panel) summarize token cost across the recent range.
+        </TextBlock>
+
+        <ListView Grid.Row="2" Grid.Column="0" x:Name="SessionsList"
+                  Background="{StaticResource SurfaceAlt}"
+                  BorderBrush="{StaticResource Border}" BorderThickness="1"
+                  SelectionMode="Single"
+                  SelectionChanged="SessionsList_SelectionChanged">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Key" DisplayMemberBinding="{Binding Key}" Width="180"/>
+                    <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}" Width="240"/>
+                    <GridViewColumn Header="Agent" DisplayMemberBinding="{Binding AgentId}" Width="100"/>
+                    <GridViewColumn Header="Updated" DisplayMemberBinding="{Binding UpdatedDisplay}" Width="130"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Border Grid.Row="2" Grid.Column="1" Margin="10,0,0,0"
+                Background="{StaticResource SurfaceAlt}"
+                BorderBrush="{StaticResource Border}" BorderThickness="1">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Preview" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="PreviewText" TextWrapping="Wrap"
+                               Foreground="{StaticResource Muted}" FontSize="12"/>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="2" Margin="0,10,0,0">
+                    <TextBlock Text="Usage summary" FontWeight="SemiBold" Margin="0,6,0,4"/>
+                    <TextBlock x:Name="UsageText" Foreground="{StaticResource Muted}" TextWrapping="Wrap" FontSize="11"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="3" Grid.ColumnSpan="2" x:Name="StatusText"
+                   Foreground="{StaticResource Muted}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Refresh list" Click="RefreshClicked"/>
+            <Button Content="Refresh usage" Click="RefreshUsageClicked"/>
+            <Button Content="Close" Click="CloseClicked"/>
+        </StackPanel>
+    </Grid>
+</Window>

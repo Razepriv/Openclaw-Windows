@@ -1,0 +1,121 @@
+<Window x:Class="OpenClaw.Tray.Windows.HudOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OpenClaw HUD"
+        Width="320" Height="180"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    <Border Background="#CC060814"
+            BorderBrush="{StaticResource BorderStrong}"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="14,10"
+            Effect="{StaticResource SoftGlow}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Header -->
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                       Text="OPENCLAW HUD"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="11" FontWeight="Bold"
+                       Foreground="{StaticResource BrandAccent}"
+                       Margin="0,0,0,6"/>
+
+            <!-- Connection -->
+            <TextBlock Grid.Row="1" Grid.Column="0"
+                       Text="CONNECTION"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,2"/>
+            <TextBlock Grid.Row="1" Grid.Column="1"
+                       x:Name="ConnectionText"
+                       Text="--"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource BrandAccent}"
+                       HorizontalAlignment="Right"
+                       Margin="0,2"/>
+
+            <!-- Last Sync -->
+            <TextBlock Grid.Row="2" Grid.Column="0"
+                       Text="LAST SYNC"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,2"/>
+            <TextBlock Grid.Row="2" Grid.Column="1"
+                       x:Name="LastSyncText"
+                       Text="--"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource BrandAccent}"
+                       HorizontalAlignment="Right"
+                       Margin="0,2"/>
+
+            <!-- Next Cron -->
+            <TextBlock Grid.Row="3" Grid.Column="0"
+                       Text="NEXT CRON"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,2"/>
+            <TextBlock Grid.Row="3" Grid.Column="1"
+                       x:Name="NextCronText"
+                       Text="--"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource BrandAccent}"
+                       HorizontalAlignment="Right"
+                       Margin="0,2"/>
+
+            <!-- Battery -->
+            <TextBlock Grid.Row="4" Grid.Column="0"
+                       Text="BATTERY"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,2"/>
+            <TextBlock Grid.Row="4" Grid.Column="1"
+                       x:Name="BatteryText"
+                       Text="--"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource BrandAccent}"
+                       HorizontalAlignment="Right"
+                       Margin="0,2"/>
+
+            <!-- Idle -->
+            <TextBlock Grid.Row="5" Grid.Column="0"
+                       Text="IDLE"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource Muted}"
+                       Margin="0,2"/>
+            <TextBlock Grid.Row="5" Grid.Column="1"
+                       x:Name="IdleText"
+                       Text="--"
+                       FontFamily="{StaticResource DataFont}"
+                       FontSize="10"
+                       Foreground="{StaticResource BrandAccent}"
+                       HorizontalAlignment="Right"
+                       Margin="0,2"/>
+        </Grid>
+    </Border>
+</Window>

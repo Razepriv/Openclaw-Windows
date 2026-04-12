@@ -1,0 +1,31 @@
+<Window x:Class="OpenClaw.Tray.Windows.WebChatWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="OpenClaw WebChat"
+        Width="900" Height="640"
+        MinWidth="480" MinHeight="360"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Surface}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SurfaceAlt}" Padding="12,8" BorderBrush="{StaticResource Border}" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Left" Text="OpenClaw" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center"/>
+                <Button DockPanel.Dock="Right" Content="Reload" Click="ReloadClicked" Margin="8,0,0,0"/>
+                <TextBlock Name="StatusText" Text="Connecting to gateway..." Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+            </DockPanel>
+        </Border>
+
+        <wv2:WebView2 x:Name="WebView" Grid.Row="1"/>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceAlt}" Padding="12,6" BorderBrush="{StaticResource Border}" BorderThickness="0,1,0,0">
+            <TextBlock Name="FooterText" Text="OpenClaw for Windows" Foreground="{StaticResource Muted}" FontSize="11"/>
+        </Border>
+    </Grid>
+</Window>

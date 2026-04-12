@@ -1,0 +1,30 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Default</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- CA1848: LoggerMessage source generators are out of scope for Phase 1. -->
+    <!-- CA1014: CLSCompliant attribute — not relevant for app-internal libraries. -->
+    <!-- CA1716: Parameter name 'params' is accepted in this domain (matches gateway schema). -->
+    <NoWarn>$(NoWarn);CA1848;CA1014;CA1716</NoWarn>
+    <Deterministic>true</Deterministic>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <Authors>OpenClaw</Authors>
+    <Company>OpenClaw</Company>
+    <Product>OpenClaw Windows</Product>
+    <Copyright>Copyright (c) OpenClaw contributors</Copyright>
+    <RootNamespace>$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+</Project>
