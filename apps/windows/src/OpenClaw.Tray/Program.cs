@@ -165,6 +165,7 @@ public static class Program
         services.AddSingleton<RemoteGatewaysWindow>();
         services.AddSingleton<UpdateAvailableWindow>();
         services.AddSingleton<HudOverlayWindow>();
+        services.AddSingleton<MainWindow>();
 
         return services.BuildServiceProvider();
     }

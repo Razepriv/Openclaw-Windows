@@ -17,7 +17,13 @@ public sealed class OpenClawConfig
     [JsonPropertyName("gateway")]
     public GatewayConfig Gateway { get; set; } = new();
 
-    [JsonPropertyName("node")]
+    /// <summary>
+    /// Windows companion node settings. Stored in the sidecar
+    /// <c>openclaw-windows.json</c> rather than <c>openclaw.json</c> so the
+    /// gateway never sees this key (its Zod schema rejects unknown root keys).
+    /// <see cref="ConfigStore"/> populates this transparently on Load/Save.
+    /// </summary>
+    [JsonIgnore]
     public NodeConfig Node { get; set; } = new();
 
     /// <summary>
@@ -43,28 +49,36 @@ public sealed class OpenClawConfig
 
 public sealed class GatewayConfig
 {
-    /// <summary>Host to dial. Default <c>127.0.0.1</c>.</summary>
-    [JsonPropertyName("host")]
+    /// <summary>
+    /// Host to dial. Default <c>127.0.0.1</c>.
+    /// Not written to openclaw.json — the gateway schema no longer accepts this
+    /// field; local connections always use 127.0.0.1 and remote connections
+    /// use GatewayProfileStore.
+    /// </summary>
+    [JsonIgnore]
     public string Host { get; set; } = "127.0.0.1";
 
     /// <summary>WebSocket port. Default <c>18789</c>.</summary>
     [JsonPropertyName("port")]
     public int Port { get; set; } = 18789;
 
-    /// <summary>If true, dial <c>wss://</c>; if false, plain <c>ws://</c>.</summary>
-    [JsonPropertyName("tls")]
+    /// <summary>
+    /// If true, dial <c>wss://</c>; if false, plain <c>ws://</c>.
+    /// Not written to openclaw.json — the gateway schema expects tls to be an
+    /// object, not a boolean. Local connections are never TLS.
+    /// </summary>
+    [JsonIgnore]
     public bool Tls { get; set; }
 
     /// <summary>
-    /// Pinned SPKI SHA-256 fingerprints accepted on the TLS handshake.
-    /// Values must be hex strings without separators, lowercase.
+    /// Pinned SPKI SHA-256 fingerprints. Not written to openclaw.json —
+    /// the gateway schema no longer accepts this field.
     /// </summary>
-    [JsonPropertyName("tlsFingerprints")]
+    [JsonIgnore]
     public List<string> TlsFingerprints { get; set; } = new();
 
     /// <summary>
     /// Plain-text gateway auth token (overridden by DPAPI store when present).
-    /// In production the token should live in the credential store.
     /// </summary>
     [JsonPropertyName("token")]
     public string? Token { get; set; }

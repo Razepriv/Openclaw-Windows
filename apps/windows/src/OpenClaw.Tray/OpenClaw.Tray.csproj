@@ -11,6 +11,7 @@
     <StartupObject>OpenClaw.Tray.Program</StartupObject>
     <!-- CA1416: TaskbarIcon etc. are fine on windows 10+ (our platform floor). -->
     <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <ApplicationIcon>openclaw.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

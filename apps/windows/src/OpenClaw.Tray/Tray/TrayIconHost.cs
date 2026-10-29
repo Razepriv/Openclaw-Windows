@@ -54,16 +54,31 @@ public sealed class TrayIconHost : IDisposable
     {
         if (_icon is not null) return;
 
-        _icon = new TaskbarIcon
+        // Retrieve the TaskbarIcon defined in App.xaml.
+        _icon = (TaskbarIcon)Application.Current.Resources["OpenClawTrayIcon"];
+        _icon.ToolTipText = "OpenClaw (disconnected)";
+        _icon.ContextMenu = BuildContextMenu();
+
+        // Use H.NotifyIcon 2.x GeneratedIconSource so the icon renders
+        // correctly without needing a bundled .ico file.
+        _icon.IconSource = new H.NotifyIcon.GeneratedIconSource
         {
-            ToolTipText = "OpenClaw (disconnected)",
-            Visibility = Visibility.Visible,
-            ContextMenu = BuildContextMenu(),
+            Text = "OC",
+            Foreground = System.Windows.Media.Brushes.White,
+            Background = new System.Windows.Media.SolidColorBrush(
+                System.Windows.Media.Color.FromRgb(0, 140, 180)),
         };
 
-        // Double-click the tray icon → open WebChat for the default session.
-        _icon.LeftClickCommand = new RelayCommand(_ => ShowWebChat());
-        _icon.NoLeftClickDelay = true;
+        // Single-click the tray icon → open WebChat for the default session.
+        // Double-click opens our HUD-themed MainWindow instead of the
+        // gateway web dashboard. WebChat is still accessible from the
+        // sidebar or the tray menu as "Gateway Dashboard".
+        _icon.LeftClickCommand = new RelayCommand(_ => ShowMainWindow());
+
+        // ForceCreate() calls Shell_NotifyIcon(NIM_ADD) immediately without
+        // requiring the element to be in the WPF visual tree. This is needed
+        // because the TaskbarIcon lives in Application.Resources, not a Window.
+        _icon.ForceCreate(false);
 
         _connection.StatusChanged += OnConnectionStatusChanged;
         _notifyHandler.NotifyRequested += OnNotifyRequested;
@@ -98,7 +113,8 @@ public sealed class TrayIconHost : IDisposable
     {
         var menu = new ContextMenu();
 
-        menu.Items.Add(CreateMenuItem("Open WebChat", _ => ShowWebChat()));
+        menu.Items.Add(CreateMenuItem("Open OpenClaw", _ => ShowMainWindow()));
+        menu.Items.Add(CreateMenuItem("Gateway Dashboard", _ => ShowWebChat()));
         menu.Items.Add(CreateMenuItem("Show Canvas", _ => ShowCanvas()));
         menu.Items.Add(CreateMenuItem("Open Settings", _ => ShowSettings()));
         menu.Items.Add(new Separator());
@@ -121,6 +137,19 @@ public sealed class TrayIconHost : IDisposable
         menu.Items.Add(new Separator());
         menu.Items.Add(CreateMenuItem("Quit", _ => Application.Current.Shutdown()));
         return menu;
+    }
+
+    private void ShowMainWindow()
+    {
+        var window = _services.GetRequiredService<MainWindow>();
+        RunOnDispatcher(() =>
+        {
+            if (!window.IsVisible)
+            {
+                window.Show();
+            }
+            window.Activate();
+        });
     }
 
     private void ShowCanvas()

@@ -26,9 +26,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 function Get-DefaultSource {
-    $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition
-    $appsWindows = Split-Path -Parent $scriptRoot
-    $publishDir = Join-Path $appsWindows 'src\OpenClaw.Tray\bin\Release\net8.0-windows10.0.19041.0\publish'
+    $appsWindows = Split-Path -Parent $PSScriptRoot
+    $publishDir = Join-Path -Path $appsWindows -ChildPath 'src\OpenClaw.Tray\bin\Release\net8.0-windows10.0.19041.0\win-x64\publish'
     return $publishDir
 }
 

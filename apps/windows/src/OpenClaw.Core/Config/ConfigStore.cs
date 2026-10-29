@@ -22,6 +22,13 @@ public sealed class ConfigStore
 
     public static string DefaultPath => Path.Combine(DefaultDirectory, "openclaw.json");
 
+    /// <summary>
+    /// Sidecar file for Windows-only node config. Kept separate from
+    /// openclaw.json so the gateway never sees the "node" key (its schema
+    /// rejects unknown root-level keys).
+    /// </summary>
+    public static string NodeSidecarPath => Path.Combine(DefaultDirectory, "openclaw-windows.json");
+
     private readonly string _path;
     private readonly ILogger<ConfigStore> _logger;
     private readonly ISecretProtector? _protector;
@@ -92,6 +99,11 @@ public sealed class ConfigStore
             }
         }
 
+        // Load Windows node config from sidecar file. If the sidecar doesn't
+        // exist yet, migrate from the legacy "node" key in AdditionalProperties
+        // (written by older versions of the Windows app into openclaw.json).
+        config.Node = LoadNodeConfig(config);
+
         return config;
     }
 
@@ -138,6 +150,83 @@ public sealed class ConfigStore
             if (File.Exists(tempPath))
             {
                 try { File.Delete(tempPath); } catch { /* best-effort cleanup */ }
+            }
+        }
+
+        // Save Windows-only node config to the sidecar file so it never
+        // appears in openclaw.json (the gateway rejects unknown root keys).
+        SaveNodeConfig(config.Node);
+    }
+
+    private NodeConfig LoadNodeConfig(OpenClawConfig mainConfig)
+    {
+        // 1. Try the sidecar file first.
+        var sidecar = NodeSidecarPath;
+        if (File.Exists(sidecar))
+        {
+            try
+            {
+                var json = File.ReadAllText(sidecar);
+                if (!string.IsNullOrWhiteSpace(json))
+                {
+                    return JsonSerializer.Deserialize<NodeConfig>(json, ProtocolJson.Options)
+                        ?? new NodeConfig();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to read node sidecar {Path}; using defaults", sidecar);
+            }
+        }
+
+        // 2. Migration: the old format stored node config inside openclaw.json
+        //    under the "node" key. JsonExtensionData captures it — extract,
+        //    save to the sidecar, and remove from AdditionalProperties so the
+        //    gateway never sees it again.
+        if (mainConfig.AdditionalProperties.TryGetValue("node", out var nodeElement))
+        {
+            mainConfig.AdditionalProperties.Remove("node");
+            try
+            {
+                var migrated = nodeElement.Deserialize<NodeConfig>(ProtocolJson.Options)
+                    ?? new NodeConfig();
+                SaveNodeConfig(migrated);
+                _logger.LogInformation("Migrated node config from openclaw.json to openclaw-windows.json");
+                return migrated;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Failed to migrate node config from AdditionalProperties");
+            }
+        }
+
+        return new NodeConfig();
+    }
+
+    private void SaveNodeConfig(NodeConfig node)
+    {
+        var sidecar = NodeSidecarPath;
+        var tempPath = sidecar + ".tmp";
+        try
+        {
+            var directory = Path.GetDirectoryName(sidecar);
+            if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+            var json = JsonSerializer.Serialize(node, ProtocolJson.IndentedOptions);
+            File.WriteAllText(tempPath, json);
+            File.Move(tempPath, sidecar, overwrite: true);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to save node config to {Path}", sidecar);
+        }
+        finally
+        {
+            if (File.Exists(tempPath))
+            {
+                try { File.Delete(tempPath); } catch { /* best-effort */ }
             }
         }
     }

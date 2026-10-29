@@ -5,6 +5,13 @@
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
         <ResourceDictionary>
+            <!-- Tray icon: defined in XAML so WPF properly initializes it and
+                 Shell_NotifyIcon is called. TrayIconHost retrieves this via
+                 Application.Current.Resources["OpenClawTrayIcon"]. -->
+            <tb:TaskbarIcon x:Key="OpenClawTrayIcon"
+                            ToolTipText="OpenClaw"
+                            Visibility="Visible"
+                            NoLeftClickDelay="True"/>
             <!-- =========================================================
                  Phase 12 Futuristic HUD theme
                  - Deep-space navy base with cyan + violet neon accents
